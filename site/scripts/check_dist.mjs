@@ -466,10 +466,22 @@ for (const f of knowledgeMdFiles) {
 }
 
 /* ---------- 知识库：FAQPage JSON-LD（客户端注入的注册表，数据来自 config/knowledge.ts 的 faq[]） ---------- */
-const chunksDir = path.join(DIST, 'assets', 'chunks')
-const bundleJs = fs.existsSync(chunksDir)
-  ? fs.readdirSync(chunksDir).filter((f) => f.endsWith('.js')).map((f) => fs.readFileSync(path.join(chunksDir, f), 'utf8')).join('')
-  : ''
+/* VitePress / Rollup 会把共享模块打进 assets/app.*.js，按页 chunk 也经常落在 assets/ 根下
+   （而不只在 assets/chunks/）。只扫 chunks 会漏掉 FAQPage 与问句，误报「未生成」。 */
+function collectAssetsJs(dir) {
+  if (!fs.existsSync(dir)) return ''
+  const parts = []
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const fp = path.join(d, e.name)
+      if (e.isDirectory()) walk(fp)
+      else if (e.name.endsWith('.js')) parts.push(fs.readFileSync(fp, 'utf8'))
+    }
+  }
+  walk(dir)
+  return parts.join('')
+}
+const bundleJs = collectAssetsJs(path.join(DIST, 'assets'))
 ok(bundleJs.includes('FAQPage'), '知识库：bundle 里没有 FAQPage（Article + FAQPage JSON-LD 未生成）')
 /* 素材站域名：第三方域名只允许出现在 config/knowledge_sources.ts 与 archive/，产物里一处都不能有。
    这里扫全 dist，而不是只扫 dist/assets/chunks/*.js——按页拆出的 chunk（dist/assets/changelog.md.*.js）
