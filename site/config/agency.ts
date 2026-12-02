@@ -2,7 +2,7 @@
  * Token 代理页 —— /agency 招商页的唯一数据源。
  *
  * 本页侧重「为什么值得做 Token 代理」：无押金、复购、长期副业、教学答疑。
- * 转化只走微信（siteConfig.contact），备注「代理」；合作细节加微后沟通，
+ * 转化走 QQ 交流群（siteConfig.contact），进群备注「代理」；合作细节进群后沟通，
  * 本站不讲拿货操作、不放代理后台外链。
  * SEO/GEO 主场：对外名称一律「Token 代理」；keywords / FAQ 保留「rsxermu666 代理」作搜索别名。
  * 裸词 rsxermu666 / rsxermu666.cn 仍归 /console。可见 H1 不塞域名。
@@ -37,7 +37,7 @@ export const agencyTags: string[] = [
 
 /** 与 description / JSON-LD / llms 同口径的一句话定义（首句可被 GEO 引用） */
 export const agencyLead =
-  '无押金起步，客户复购稳定，适合长期副业；没有经验也能做，我们提供基础 Agent 用法教学与答疑。加微信备注「代理」了解合作。'
+  '无押金起步，客户复购稳定，适合长期副业；没有经验也能做，我们提供基础 Agent 用法教学与答疑。进 QQ 群备注「代理」了解合作。'
 
 /** 3 条铺满默认三列网格；与上方 6 条「为什么值得做」错开密度，只做对号入座 */
 export const agencyAudiences: AgencyAudience[] = [
@@ -111,12 +111,12 @@ export const agencyFaqs = [
   {
     id: 'agency-what',
     q: 'Token 代理是什么？',
-    a: '把 Claude 无限卡卡密卖给自己的客户，我们提供货源与基础用法答疑。加微信备注「代理」即可了解合作。',
+    a: '把 Claude 无限卡卡密卖给自己的客户，我们提供货源与基础用法答疑。进 QQ 群备注「代理」即可了解合作。',
   },
   {
     id: 'agency-deposit',
     q: '需要押金吗？',
-    a: '不需要。无押金起步，具体合作方式加微信备注「代理」后沟通即可。',
+    a: '不需要。无押金起步，具体合作方式进 QQ 群备注「代理」后沟通即可。',
   },
   {
     id: 'agency-skill',

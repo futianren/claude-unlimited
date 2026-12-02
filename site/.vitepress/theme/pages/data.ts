@@ -3,7 +3,7 @@
  * PageModels.vue / PageConsole.vue / GuideIndexPage.vue / GuideScenePage.vue / KnowledgeIndex.vue）从这里取数，
  * config/ 里的站点配置、规则数字、FAQ、教程是唯一真源。
  */
-import { siteConfig } from '../../../config/site'
+import { contactPageDescription, siteConfig } from '../../../config/site'
 import { refundSummary } from '../../../config/rules'
 import { modelIds, recommendedIds, modelBrands } from '../../../config/models'
 import { planGroups, allTiers, tiersOf, featuredTierOf, entryTier, planPromos, refundNotes } from '../../../config/plans'
@@ -203,8 +203,7 @@ export const jsonLdContact = {
     {
       '@type': 'WebPage',
       name: '联系我们',
-      description:
-        'Claude 无限卡的售后、技术支持、代理与商务合作联系方式：微信客服 ren_mo_mo 与 QQ 交流群，添加时备注来意。',
+      description: contactPageDescription(),
       url: base + '/contact',
       inLanguage: 'zh-CN',
       isPartOf: { '@id': base + '/#site' },
@@ -213,7 +212,9 @@ export const jsonLdContact = {
     {
       '@type': 'ContactPoint',
       contactType: 'customer support',
-      ...(siteConfig.contact.wechatId ? { telephone: siteConfig.contact.wechatId } : {}),
+      ...(siteConfig.contact.showWechat && siteConfig.contact.wechatId
+        ? { telephone: siteConfig.contact.wechatId }
+        : {}),
       ...(siteConfig.contact.qqGroup ? { contactOption: siteConfig.contact.qqGroup } : {}),
       ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
       availableLanguage: ['zh-CN'],

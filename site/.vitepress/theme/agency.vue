@@ -1,14 +1,14 @@
 <script setup lang="ts">
 /**
  * Token 代理页：招商说服页。侧重为什么值得做（无押金、复购、副业、教学答疑）。
- * 转化：微信二维码（siteConfig.contact）与心态建议左右并排；备注「代理」；合作细节加微后沟通。
+ * 转化：QQ 群二维码（siteConfig.contact）与心态建议左右并排；进群备注「代理」。
  */
 import { computed } from 'vue'
 import PageShell from './components/PageShell.vue'
 import JsonLd from './components/JsonLd.vue'
 import FaqList from './components/FaqList.vue'
 import CopyChip from './components/CopyChip.vue'
-import { siteConfig } from '../../config/site'
+import { publicContact } from '../../config/site'
 import {
   agencyLead,
   agencyAudiences,
@@ -18,8 +18,8 @@ import {
   jsonLdAgency,
 } from './pages/data'
 
-const contact = siteConfig.contact
-const hasWechat = computed(() => !!contact.wechatId || !!contact.wechatQr)
+const contact = publicContact()
+const hasQq = computed(() => !!contact.qqGroup || !!contact.qqGroupQr)
 </script>
 
 <template>
@@ -48,29 +48,29 @@ const hasWechat = computed(() => !!contact.wechatId || !!contact.wechatQr)
         </div>
       </div>
 
-      <h2 id="apply">加微信了解合作</h2>
+      <h2 id="apply">进 QQ 群了解合作</h2>
       <p class="cu-agency__apply-lead">
-        扫码或复制微信号添加，备注「代理」。售后与 QQ 群等其它通道见
+        扫码或复制群号加入，进群备注「代理」。售后也走同一群，见
         <a href="/contact">联系我们</a>。
       </p>
-      <div class="cu-agency__apply" :class="{ 'cu-agency__apply--solo': !hasWechat }">
-        <div v-if="hasWechat" class="cu-agency__cta">
+      <div class="cu-agency__apply" :class="{ 'cu-agency__apply--solo': !hasQq }">
+        <div v-if="hasQq" class="cu-agency__cta">
           <div class="cu-contact__channel">
-            <div v-if="contact.wechatQr" class="cu-contact__qr-wrap">
+            <div v-if="contact.qqGroupQr" class="cu-contact__qr-wrap">
               <img
                 class="cu-contact__qr"
-                :src="contact.wechatQr"
-                alt="客服微信二维码，用微信扫一扫，备注代理"
+                :src="contact.qqGroupQr"
+                alt="QQ 群二维码，用 QQ 扫一扫，进群备注代理"
                 width="176"
                 height="176"
               />
             </div>
             <div class="cu-contact__meta">
-              <p class="cu-contact__channel-title">微信客服</p>
-              <p class="cu-contact__channel-desc">扫一扫添加，备注「代理」</p>
-              <div v-if="contact.wechatId" class="cu-contact__row">
-                <code class="cu-contact__id">{{ contact.wechatId }}</code>
-                <CopyChip :text="contact.wechatId" label="复制" cta="agency_copy_wechat" />
+              <p class="cu-contact__channel-title">QQ 交流群</p>
+              <p class="cu-contact__channel-desc">扫一扫加群，备注「代理」</p>
+              <div v-if="contact.qqGroup" class="cu-contact__row">
+                <code class="cu-contact__id">{{ contact.qqGroup }}</code>
+                <CopyChip :text="contact.qqGroup" label="复制" cta="agency_copy_qq_group" />
               </div>
             </div>
           </div>

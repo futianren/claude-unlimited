@@ -1,34 +1,34 @@
 <script setup lang="ts">
 /**
- * 联系我们页：联系信息唯一主场。微信 / QQ 二维码与可复制号码来自 siteConfig.contact。
- * 售后、代理、商务共用同一通道；添加时备注来意。不接在线聊天插件。
+ * 联系我们页：联系信息唯一主场。QQ 群二维码与群号来自 siteConfig.contact。
+ * showWechat 为 false 时不渲染微信。售后、代理、商务都进 QQ 群，进群说明来意。不接在线聊天插件。
  * 版式跟营销页一致：通道卡与场景卡铺满 --cu-wrap，不再收成窄列居中。
  */
 import { computed } from 'vue'
 import PageShell from './components/PageShell.vue'
 import CopyChip from './components/CopyChip.vue'
-import { siteConfig } from '../../config/site'
+import { publicContact } from '../../config/site'
 import JsonLd from './components/JsonLd.vue'
 import { jsonLdContact } from './pages/data'
 
-const contact = siteConfig.contact
-const hasWechat = computed(() => !!contact.wechatId || !!contact.wechatQr)
+const contact = publicContact()
+const hasWechat = computed(() => contact.showWechat && (!!contact.wechatId || !!contact.wechatQr))
 const hasQq = computed(() => !!contact.qqGroup || !!contact.qqGroupQr)
 const dual = computed(() => hasWechat.value && hasQq.value)
 
 const scenes = [
   {
     title: '售后与技术',
-    desc: '卡密、兑换、限速与报错；附账号与报错原文处理更快。',
+    desc: '卡密、兑换、限速与报错；进群说明「售后」，附账号与报错原文处理更快。',
   },
   {
     title: '代理与渠道',
-    desc: '希望做 Token 代理或渠道分发，先看代理页说明，添加时备注「代理」。',
+    desc: '希望做 Token 代理或渠道分发，先看代理页说明，进群备注「代理」。',
     link: { text: 'Token 代理', url: '/agency' },
   },
   {
     title: '商务与合作',
-    desc: '商务洽谈、资源置换与其他合作意向，添加时备注「商务」。',
+    desc: '商务洽谈、资源置换与其他合作意向，进群备注「商务」。',
   },
 ]
 </script>
@@ -38,7 +38,7 @@ const scenes = [
   <PageShell
     slug="contact"
     title="联系我们"
-    lead="欢迎售后咨询、商务合作与渠道洽谈。扫码或复制微信号添加，备注来意即可。"
+    lead="售后、代理与商务都进 QQ 交流群。扫码或复制群号加入，进群说明来意即可。"
   >
     <div class="cu-contact">
       <div class="cu-contact__channels" :class="{ 'cu-contact__channels--dual': dual }">

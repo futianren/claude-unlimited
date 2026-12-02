@@ -56,6 +56,11 @@ export interface NavItem {
 
 /** 人工客服联系方式（configurable：某项留空时面板不渲染该项） */
 export interface HumanService {
+  /**
+   * 前端是否展示微信。false 时页面、助手、JSON-LD 与 llms 都不写微信号；
+   * wechatId / wechatQr 仍保留，改回 true 即恢复。
+   */
+  showWechat: boolean
   wechatId: string
   wechatQr: string
   /** QQ 交流群号；与 qqGroupQr 任一有值即展示 QQ 通道 */
@@ -190,6 +195,7 @@ export const siteConfig: SiteConfig = {
   // 联系方式（二维码图片放 site/public/，填以 / 开头的路径）。全站唯一数据源：在线助手的「联系人工客服」卡
   // 直接读这里，人工客服浮标已于 2026-10-09 撤掉。
   contact: {
+    showWechat: false,
     wechatId: 'ren_mo_mo',
     // 纯码图，由 scripts/crop_wechat_qr.py 从 public/wechat-qr.jpg（手机截图）裁出；整张截图保留作底稿
     wechatQr: '/wechat-qr-code.png',
@@ -236,3 +242,26 @@ export function partner(id: Partner['id']): Partner {
 
 /** 已启用的导航项；TabBar 在此基础上补一个「首页」 */
 export const navItems: NavItem[] = siteConfig.nav.filter((n) => n.enabled !== false)
+
+/**
+ * 联系页、JSON-LD、llms 共用的一句话。showWechat 关闭时不出现微信号。
+ */
+export function contactPageDescription(): string {
+  const c = siteConfig.contact
+  if (c.showWechat) {
+    const wechat = c.wechatId ? `微信客服 ${c.wechatId}` : '微信客服'
+    const qq = c.qqGroup ? `与 QQ 交流群 ${c.qqGroup}` : '与 QQ 交流群'
+    return `Claude 无限卡的售后、技术支持、代理与商务合作联系方式：${wechat} ${qq}，添加时备注来意。`
+  }
+  const group = c.qqGroup ? ` ${c.qqGroup}` : ''
+  return `Claude 无限卡的售后、技术支持、代理与商务合作都进 QQ 交流群${group}，进群说明来意。`
+}
+
+/**
+ * 交给助手等前端组件的联系方式：showWechat 关闭时清空微信字段，避免界面与 props 仍带出微信号。
+ */
+export function publicContact(): HumanService {
+  const c = siteConfig.contact
+  if (c.showWechat) return { ...c }
+  return { ...c, wechatId: '', wechatQr: '' }
+}

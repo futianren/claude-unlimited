@@ -9,7 +9,7 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Content, useData, useRoute } from 'vitepress'
 // 正文用 VitePress 官方的 <Content />（插槽）渲染 markdown：知识库文章写 layout: page，走 VPDoc 的 page 分支，
 // 只有 .vp-doc 没有原生 aside，右侧目录由下面的 SectionNav 提供。
-import { siteConfig, featuredProduct } from '../../../config/site'
+import { siteConfig, featuredProduct, publicContact } from '../../../config/site'
 import { kefuItems } from '../kefu_items'
 import TabBar from './TabBar.vue'
 import BrandLogo from './BrandLogo.vue'
@@ -50,7 +50,7 @@ const draftMeta = computed(() => {
   }
 })
 
-const kefu = { entries: kefuItems, contact: siteConfig.contact, position: 'right' as const }
+const kefu = { entries: kefuItems, contact: publicContact(), position: 'right' as const }
 const shopUrl = computed(() => featuredProduct().shopUrl)
 
 const { toggle } = useThemeToggle()

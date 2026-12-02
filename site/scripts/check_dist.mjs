@@ -72,6 +72,29 @@ ok(
   `产物里有的 HTML 只 preload 没应用样式表（CSS 会被浏览器丢弃）：${preloadOnly.map((f) => path.relative(DIST, f)).join(', ') || '—'}`
 )
 
+// —— Windows My Documents / Documents 路径污染 ——
+// VitePress 若在「My Documents」cwd 下构建、文件实路径落在「Documents」，会把
+// relativePath 写成 ../../../../../Documents/Token_Platform/.../site/docs/index.md。
+// 客户端水合后把地址栏改成 /Documents/.../site/docs/，首页看起来「被改址」。
+// transformPageData 已纠正；这里扫产物 JS，脏路径一律阻断上线。
+{
+  const assetsDir = path.join(DIST, 'assets')
+  const dirty = []
+  if (fs.existsSync(assetsDir)) {
+    for (const name of fs.readdirSync(assetsDir)) {
+      if (!name.endsWith('.js')) continue
+      const text = fs.readFileSync(path.join(assetsDir, name), 'utf8')
+      if (text.includes('Documents/Token_Platform') || text.includes('Documents\\\\Token_Platform')) {
+        dirty.push(name)
+      }
+    }
+  }
+  ok(
+    dirty.length === 0,
+    `产物 JS 含 Windows Documents 路径污染（客户端会改写地址栏）：${dirty.slice(0, 8).join(', ')}${dirty.length > 8 ? ` …共 ${dirty.length}` : ''}。请从 fs.realpathSync(site) 路径构建，或检查 config.mts transformPageData`,
+  )
+}
+
 
 // —— Twitter 卡片 per-page 断言 ——
 // 全局 head 里 twitter:title / twitter:description 写死站点名与站点描述，
@@ -258,7 +281,7 @@ ok(!index.includes('以发卡站商品详情页为准'), '/ : 首页页脚仍显
   ok(modelsHtml.includes('FAQPage'), '/models: 页内有 FAQ 但 JSON-LD 缺 FAQPage')
 }
 
-// Token 代理页：价值说服 + 微信 CTA（备注代理）+ 页内 FAQ + JSON-LD；SEO/GEO 定义句与 per-page keywords；禁止价目数字与灰产话术
+// Token 代理页：价值说服 + QQ 群 CTA（进群备注代理）+ 页内 FAQ + JSON-LD；SEO/GEO 定义句与 per-page keywords；禁止价目数字与灰产话术
 {
   const agencyHtml = fs.readFileSync(path.join(DIST, 'agency.html'), 'utf8')
   ok(agencyHtml.includes('id="benefits"'), '/agency: 缺少 #benefits（为什么值得做）')
@@ -269,8 +292,9 @@ ok(!index.includes('以发卡站商品详情页为准'), '/ : 首页页脚仍显
     `/agency: 页内 FAQ 应有 ${agencyFaqs.length} 条，实际 ${count(agencyHtml, /class="cu-faq__item"/g)}`,
   )
   ok(agencyHtml.includes('FAQPage'), '/agency: 页内有 FAQ 但 JSON-LD 缺 FAQPage')
-  ok(agencyHtml.includes('agency_copy_wechat') || agencyHtml.includes('cu-contact__qr'), '/agency: 缺少微信 CTA')
-  ok(agencyHtml.includes('备注「代理」'), '/agency: 微信备注应写「代理」')
+  ok(agencyHtml.includes('agency_copy_qq_group') || agencyHtml.includes('cu-contact__qr'), '/agency: 缺少 QQ 群 CTA')
+  ok(agencyHtml.includes('备注「代理」'), '/agency: 进群备注应写「代理」')
+  ok(!agencyHtml.includes('ren_mo_mo'), '/agency: 页面不应出现微信号')
   ok(agencyHtml.includes(agencyLead.slice(0, 24)), '/agency: 缺少定义式 lead（agencyLead）')
   ok(agencyLead.startsWith('无押金起步'), '/agency: agencyLead 须以「无押金起步」开头')
   ok(!agencyLead.includes('官方渠道合作'), '/agency: lead 不应再写「官方渠道合作」')
@@ -700,6 +724,10 @@ for (const k of knowledgeMod.knowledge) {
   if (contactJsonLd) {
     ok(graphTypes(contactJsonLd).includes('WebPage'), '/contact: JSON-LD 缺 WebPage')
     ok(graphTypes(contactJsonLd).includes('ContactPoint'), '/contact: JSON-LD 缺 ContactPoint')
+    const contactHtml = fs.readFileSync(path.join(DIST, 'contact.html'), 'utf8')
+    ok(contactHtml.includes('1128031797'), '/contact: 缺少 QQ 群号')
+    ok(!contactHtml.includes('ren_mo_mo'), '/contact: 页面不应出现微信号')
+    ok(!contactHtml.includes('"telephone"'), '/contact: showWechat 关闭时 JSON-LD 不应写 telephone')
   }
   const changelogJsonLd = readJsonLd(path.join(DIST, 'changelog.html'))
   if (changelogJsonLd) {

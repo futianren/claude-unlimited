@@ -9,7 +9,7 @@
  *
  * 交互：单一对话流（用户右 / 助手左）。开场欢迎语就是助手发的一条普通消息（渲染方式与答案完全一致），
  * 下面跟一行「大家都在问」的快捷问题；面板里不做分类、不做追问——站内已有 /faq 页与知识库，再列一遍只会挤掉答案。
- * 答不上来给「换个说法 + 找到客服」；客服不再有独立面板，点按钮后助手发一张卡（微信 / QQ 群双通道）。
+ * 答不上来给「换个说法 + 找到客服」；客服不再有独立面板，点按钮后助手发一张卡（QQ 群；showWechat 打开时才并排微信）。
  */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { KbEntry } from '../../../config/kefu_types'
@@ -19,6 +19,7 @@ import { matchKefu } from '../kefu_match'
 const props = defineProps<{
   entries: KbEntry[]
   contact: {
+    showWechat?: boolean
     wechatId?: string
     wechatQr?: string
     qqGroup?: string
@@ -117,7 +118,9 @@ const wechatId = computed(() => props.contact.wechatId || '')
 const wechatQr = computed(() => props.contact.wechatQr || '')
 const qqGroup = computed(() => props.contact.qqGroup || '')
 const qqGroupQr = computed(() => props.contact.qqGroupQr || '')
-const hasWechat = computed(() => !!wechatId.value || !!wechatQr.value)
+const hasWechat = computed(
+  () => props.contact.showWechat === true && (!!wechatId.value || !!wechatQr.value),
+)
 const hasQqGroup = computed(() => !!qqGroup.value || !!qqGroupQr.value)
 const hasHuman = computed(() => hasWechat.value || hasQqGroup.value)
 /** 双通道并排；只有一路时退回单卡，避免空列 */

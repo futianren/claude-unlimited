@@ -38,7 +38,7 @@ const rest = faqGroups
       <div class="cu-faq-contact__text">
         <strong>上面找不到答案？直接联系人工客服。</strong>
         <p>
-          微信、QQ 群与二维码都在<a href="/contact">联系我们</a>页。添加时请备注来意，并附上账号标识、报错原文、发生时间，处理更快。
+          QQ 群号与二维码都在<a href="/contact">联系我们</a>页。进群请说明来意，并附上账号标识、报错原文、发生时间，处理更快。
         </p>
       </div>
       <div class="cu-faq-contact__acts">

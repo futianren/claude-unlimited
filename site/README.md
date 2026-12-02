@@ -217,7 +217,7 @@ pwsh -File scripts/deploy_claude_unlimited_site.ps1 -Branch preview -SkipNotify
 已随首版上线、现在只剩「待用户决定」或「待内容核对」的项：
 
 1. **卡密兑换与 API Key 的网址**（已就位）：`config/site.ts` 的 `partners` 里 `id: 'activation'` 与 `'console'` 都是管理后台地址，教程的「打开管理后台」「一键导入」「Base URL」按钮都从 `partnerUrl('console')` 取，改地址只改 `site.ts`。`purchase`（`catfk.com`）与 `ccswitch`（`ccswitch.io`）已填。
-2. **微信二维码图片**：已就位 —— 图片在 `site/public/wechat-qr.jpg`，`config/site.ts` 的 `contact.wechatQr = '/wechat-qr.jpg'`，微信号改成 `ren_mo_mo`。换图只改 `public/` 里的文件后重新构建即可；`wechatQr` 留空时助手的人工卡会自动降级为「只显示微信号 + 复制」。
+2. **人工客服通道**：对外只露出 QQ 群（`contact.qqGroup` / `qqGroupQr`）。微信号与 `public/wechat-qr.jpg` 仍保留在配置里，由 `contact.showWechat: false` 关闭；要恢复微信通道改回 `true` 即可。
 3. **法务确认**：退款规则、会话窗口口径（对外不披露并发路数 / RPM / TPM）、商品描述措辞（`config/faq.ts` 与 `config/site.ts` 的 `description`）；`legal.icp` / `legal.company` 填 ICP 备案号与运营主体，填了才会出现在页脚。
 4. **教程内容核对**：`config/guide.ts` 的单页三步（购买激活码 → 密钥配置 → 开始使用）与 `config/faq.ts` 的「使用与配置」分类是按卖家教程站 `https://wx.bbyy.site/` 的内容与 Claude Code 官方文档重写的，截图已裁掉品牌栏与二维码。买家到底是走自己的兑换页还是卖家站，措辞要按实际情况调一遍。
 5. **SEO 提交**：`scripts/seo_notify.ps1` 已内置（部署脚本不带 `-SkipNotify` 时自动跑）。走 IndexNow + Bing Webmaster API + GSC；百度 token 未配时自动跳过。

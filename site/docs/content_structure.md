@@ -13,8 +13,8 @@
 |---|---|---|---|---|
 | 首页 | `/` | 落地页 | 这是什么、多少钱、买前顾虑 | 首屏 → 套餐与价格（PlanGrid 摘要）→ 买之前先确认（`buyingQuestions`）→ CtaBand；卖点长文 / 四步流程 / 继续了解卡已下线，主场分别在定价页、教程、各索引页 |
 | 套餐定价 | `/pricing` | 决策页 | 多少钱、买到什么、边界在哪、能不能退 | 档位网格 → 选套餐常问（`pricingFaqItems` 精选）；细则与限速全文主场在 `/faq` |
-| 联系我们 | `/contact` | 联系页 | 怎么找到人工、代理/商务怎么谈 | 欢迎语 → 微信/QQ 双通道二维码 → 适用场景 → 次要出口（助手 / 教程 / FAQ） |
-| Token 代理 | `/agency` | 招商页 | 为什么值得做代理、适合谁、怎么申请 | 为什么值得做 → 适合谁 → 申请区（左微信 CTA / 右无标题心态建议列表，备注「代理」）→ 页内 FAQ；**不讲拿货操作、不放代理后台外链**；对外名称「Token 代理」；keywords / FAQ 保留「rsxermu666 代理」搜索别名（裸词 `rsxermu666` 仍归 `/console`） |
+| 联系我们 | `/contact` | 联系页 | 怎么找到人工、代理/商务怎么谈 | 欢迎语 → QQ 群二维码（`showWechat` 打开才并排微信）→ 适用场景 → 次要出口（助手 / 教程 / FAQ） |
+| Token 代理 | `/agency` | 招商页 | 为什么值得做代理、适合谁、怎么申请 | 为什么值得做 → 适合谁 → 申请区（左 QQ 群 CTA / 右无标题心态建议列表，进群备注「代理」）→ 页内 FAQ；**不讲拿货操作、不放代理后台外链**；对外名称「Token 代理」；keywords / FAQ 保留「rsxermu666 代理」搜索别名（裸词 `rsxermu666` 仍归 `/console`） |
 | 模型广场 | `/models` | 目录页 | 有哪些模型、model ID 是什么、怎么切 | 模型一览 → 关于模型（`modelsFaqItems` 精选）→ CTA |
 | 使用教程（索引） | `/guide` | 分流页 | 我该看哪一篇 | 一句话答案 → 6 条路径 → 选路径常问（`guideFaqItems` 精选）→ 接着看 → CTA。营销页版式；换 Key 的步骤在各场景页第一步 |
 | 使用教程（场景页 ×6） | `/guide/cc` `/guide/cli` `/guide/desktop` `/guide/codex` `/guide/workbuddy` `/guide/cursor` | 操作页 | 我在这个客户端里怎么配起来 | 一句话答案 → 小节流 → 常见问题（`guide.ts` 的 `page.faq[]`，不套 faq.ts）→ 相关阅读 + CTA；排错交给知识库 / `/faq` |
@@ -33,8 +33,8 @@
 `/about` 是服务条款与隐私政策的唯一主场；页脚底部三链（关于我们 / 服务条款 / 隐私政策）都落到本页对应锚点。联系方式主场仍是 `/contact`。
 操作台（`rsxermu666.cn`）页脚或关于区应反链本页，文案示例：「官方介绍：Claude 无限卡官网 /console」。不要再为品牌词新开三级域内容站；vanity 子域若需要只做 301 到 `/console`。
 
-`/contact` 是联系信息唯一主场（微信 / QQ 二维码与可复制号码）。FAQ 底栏、页脚「联系我们」、信任页联系区块只给一行链接；右下角在线助手客服卡保留作快捷扫码入口，可链回本页。
-`/agency` 是 Token 代理招商唯一主场（对外名称与 document title / H1 / 导航 / lead 一律「Token 代理」；`Claude 无限卡代理` / `rsxermu666 代理` 只作 keywords 与 FAQ 搜索别名，不堆成页面名）。页脚「服务」列与联系页「代理与渠道」链「Token 代理」。`/console` 可一行链回本页分流渠道意图。本页只讲合作价值与申请入口（备注「代理」），拿货细节加微后沟通，代理后台入口不开公示。
+`/contact` 是联系信息唯一主场（QQ 群二维码与可复制群号；微信由 `contact.showWechat` 控制，当前关闭）。FAQ 底栏、页脚「联系我们」、信任页联系区块只给一行链接；右下角在线助手客服卡保留作快捷扫码入口，可链回本页。
+`/agency` 是 Token 代理招商唯一主场（对外名称与 document title / H1 / 导航 / lead 一律「Token 代理」；`Claude 无限卡代理` / `rsxermu666 代理` 只作 keywords 与 FAQ 搜索别名，不堆成页面名）。页脚「服务」列与联系页「代理与渠道」链「Token 代理」。`/console` 可一行链回本页分流渠道意图。本页只讲合作价值与申请入口（进群备注「代理」），拿货细节进群后沟通，代理后台入口不开公示。
 
 ## 内容模块词汇表
 
@@ -92,7 +92,7 @@
 | 全部问答 | `config/faq.ts` | `/faq` 全文；营销页精选内嵌；在线助手；相关 JSON-LD |
 | 场景页问答 | `config/guide.ts` 的 `page.faq[]` | 教程场景页折叠问答 + 场景 FAQPage |
 | 教程正文 | `config/guide.ts` | 索引页与 6 个场景页、页脚、llms-full.txt、JSON-LD |
-| 商品、平台地址、联系方式、导航 | `config/site.ts` | 全站；联系方式正文只在 `/contact` 展示；`/agency` 可嵌微信 CTA，数据仍读这里 |
+| 商品、平台地址、联系方式、导航 | `config/site.ts` | 全站；联系方式正文只在 `/contact` 展示；`/agency` 可嵌 QQ 群 CTA，数据仍读这里 |
 | Token 代理文案与页内 FAQ | `config/agency.ts` | `/agency`；不进全站 `/faq` 主分类 |
 
 新增内容前先查这张表：已有数据源就派生，不要在页面组件里另写一份。

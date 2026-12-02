@@ -3,7 +3,7 @@
 用法：python scripts/gen_social_preview.py
 依赖：Pillow。字体与配色对齐 gen_og.py；品牌 logo 读 config/logo.json。
 
-产品视角（非仓库基建数字）：卖点关键词 + 文档站/控制台双域名 + 售后微信号文字。
+产品视角（非仓库基建数字）：卖点关键词 + 文档站/控制台双域名 + 售后 QQ 群文字。
 二维码不画进横幅（缩略不可扫、营销感过强）；码图放 README 联系区。
 """
 import io
@@ -142,7 +142,7 @@ def draw():
             ty += 34
         d.text((x0 + 40, y0 + card_h - 52), blurb, font=f_card_s, fill=MUTED)
 
-    # 底栏：双域名 + 售后微信文字
+    # 底栏：双域名 + 售后 QQ 群文字
     bar_y = H - 118
     d.rounded_rectangle([72, bar_y, W - 72, H - 42], radius=20, fill=BAR)
     f_url = font('cjk', 22)
@@ -152,7 +152,7 @@ def draw():
     right = 'rsxermu666.cn（控制台）'
     # 左对齐排域名
     d.text((100, bar_y + 18), left + mid + right, font=f_url, fill=INK)
-    d.text((100, bar_y + 48), '售后微信 ren_mo_mo · 完整二维码见 README 联系区 / 官网 /contact', font=f_hint, fill=MUTED)
+    d.text((100, bar_y + 48), '售后 QQ 群 1128031797 · 完整二维码见官网 /contact', font=f_hint, fill=MUTED)
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     img.save(OUT, 'PNG', optimize=True)

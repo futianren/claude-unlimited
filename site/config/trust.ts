@@ -43,7 +43,7 @@ export interface TrustBlock {
 export const operator = {
   company: siteConfig.legal.company,
   icp: siteConfig.legal.icp,
-  wechat: siteConfig.contact.wechatId,
+  wechat: siteConfig.contact.showWechat ? siteConfig.contact.wechatId : '',
   qqGroup: siteConfig.contact.qqGroup,
   email: siteConfig.contact.email,
   consoleUrl: partnerUrl('console'),

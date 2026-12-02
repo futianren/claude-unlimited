@@ -21,6 +21,16 @@ import { modelIds } from '../config/models'
 import { guideSceneCards, guidePages, guideBlocks } from '../config/guide'
 import { agencyLead } from '../config/agency'
 
+const showWechat = siteConfig.contact.showWechat
+const qqGroup = siteConfig.contact.qqGroup
+const contactIndex =
+  showWechat
+    ? '微信客服与 QQ 交流群二维码；售后、代理与商务共用通道，添加时备注来意'
+    : `QQ 交流群${qqGroup ? ` ${qqGroup}` : ''}；售后、代理与商务进群咨询，进群说明来意`
+const contactFact = showWechat
+  ? `微信 ${siteConfig.contact.wechatId}${qqGroup ? `；QQ 群 ${qqGroup}` : ''}`
+  : `QQ 群 ${qqGroup}`
+
 const BASE = siteConfig.url.replace(/\/+$/, '')
 const SITE = `${BASE}/`
 
@@ -30,7 +40,7 @@ const pageLines = [
   `- [首页](${SITE}): ${siteConfig.description}`,
   `- [模型广场](${BASE}/models): 本卡承诺的 ${modelIds.map((m) => m.tier).join(' 与 ')} 两个模型一览，可复制 model ID，含分工、完整列表获取与切换方法`,
   `- [套餐定价](${BASE}/pricing): 无限卡在售 ${unlimitedTiers.map((t) => `${t.displayName} ${t.price}`).join('、')}，周期卡与额度卡尚未定价；含退款规则与公平使用`,
-  `- [联系我们](${BASE}/contact): 微信客服与 QQ 交流群二维码；售后、代理与商务共用通道，添加时备注来意`,
+  `- [联系我们](${BASE}/contact): ${contactIndex}`,
   `- [Token 代理](${BASE}/agency): ${agencyLead}`,
   `- [管理后台](${BASE}/console): Claude 无限卡官方管理后台介绍页（rsxermu666.cn）——兑换、提 Key、导入配置、查用量；操作台 ${siteConfig.partners.find((p) => p.id === 'console')?.url ?? ''}`,
   `- [使用教程](${BASE}/guide): 先选你用的那一种，再照着做：${guideSceneCards().map((c) => c.title).join(' / ')}，每条路都带真实截图`,
@@ -67,9 +77,9 @@ const facts: string[] = [
   `- [购买入口](${purchaseUrl}): 第三方发卡站，下单后自动发货卡密`,
   `- [配置工具 CC Switch](${ccswitchUrl}): 支持一键导入与链路检测`,
   `- [源码与文档](${siteConfig.sourceRepo.url}): 本站 VitePress 源码公开，MIT 许可；官网是唯一官方入口`,
-  `- [人工客服](${BASE}/contact): 微信 ${siteConfig.contact.wechatId}${siteConfig.contact.qqGroup ? `；QQ 群 ${siteConfig.contact.qqGroup}` : ''}（完整二维码见 ${BASE}/contact 。也可点右下角在线助手 →「联系客服」扫码或一键复制；添加时请备注来意）`,
+  `- [人工客服](${BASE}/contact): ${contactFact}（完整二维码见 ${BASE}/contact 。也可点右下角在线助手 →「联系客服」扫码或一键复制；进群请说明来意）`,
   `- [管理后台](${consoleUrl}): rsxermu666.cn 是 Claude 无限卡官方管理后台与 API 网关。功能介绍页：${BASE}/console 。主域名不可达时切换备用域名，API Key 无需更换`,
-  `- [Token 代理](${BASE}/agency): 无押金起步，客户复购稳定，适合长期副业；提供基础 Agent 用法教学答疑；申请加微信备注「代理」`,
+  `- [Token 代理](${BASE}/agency): 无押金起步，客户复购稳定，适合长期副业；提供基础 Agent 用法教学答疑；申请进 QQ 群备注「代理」`,
   // 不包含项只写标签，避免「超并发压测」value 里的路数 / 次/分钟泄漏进 llms.txt
   `- [不包含的项目](${BASE}/pricing): ${excludes.map((e) => e.label).join('、')}`,
   `- [下单须知](${purchaseUrl}): ${purchaseConditions.join(' ')}`,
@@ -164,7 +174,7 @@ const fullParts: string[] = [
   '',
   '## 站点性质',
   '',
-  `${siteConfig.name}是独立的第三方 API 网关服务，与 Anthropic 官方无隶属关系。套餐面向个人开发者，不含生产环境流量与超范围压测。购买与发卡由第三方发卡站完成，退款以发卡站商品详情为准。人工客服微信 ${siteConfig.contact.wechatId}${siteConfig.contact.qqGroup ? `，QQ 群 ${siteConfig.contact.qqGroup}` : ''}。`,
+  `${siteConfig.name}是独立的第三方 API 网关服务，与 Anthropic 官方无隶属关系。套餐面向个人开发者，不含生产环境流量与超范围压测。购买与发卡由第三方发卡站完成，退款以发卡站商品详情为准。人工客服：${contactFact}。`,
   '',
 ]
 

@@ -12,7 +12,7 @@
  * - 区块入场动画与导航滚动态统一放在 composables/use_shell.ts，供 KnowledgeDoc.vue 复用。
  */
 import { computed } from 'vue'
-import { siteConfig, featuredProduct } from '../../../config/site'
+import { siteConfig, featuredProduct, publicContact } from '../../../config/site'
 import { kefuItems } from '../kefu_items'
 import TabBar from './TabBar.vue'
 import SectionNav from './SectionNav.vue'
@@ -62,7 +62,7 @@ const eyebrow = computed(() => props.eyebrow || siteConfig.name)
 const shopUrl = computed(() => featuredProduct().shopUrl)
 
 // 全站唯一浮标：在线助手。人工客服不再是独立浮标，而是在面板里点「联系人工客服」后由助手发卡。
-const kefu = { entries: kefuItems, contact: siteConfig.contact, position: 'right' as const }
+const kefu = { entries: kefuItems, contact: publicContact(), position: 'right' as const }
 
 const { toggle } = useThemeToggle()
 useNavScrollState()

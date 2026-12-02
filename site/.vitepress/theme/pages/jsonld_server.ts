@@ -12,7 +12,7 @@
  * 两处必须同步——改了 FAQ、教程步骤、模型表或知识库元数据后，跑 `npm run build`
  * （内含 gen:jsonld 把结构化数据写进产物 + check_dist 断言产物里的 JSON-LD 类型）核对结果。
  */
-import { siteConfig } from '../../../config/site'
+import { contactPageDescription, siteConfig } from '../../../config/site'
 import { modelIds } from '../../../config/models'
 import { faqItems, pricingFaqItems, modelsFaqItems, buyingQuestions } from '../../../config/faq'
 import { consoleFaqs } from '../../../config/console'
@@ -50,13 +50,15 @@ const org = {
 /**
  * ContactPoint：联系我们页的联系方式。
  *
- * 从 siteConfig.contact 派生，微信号与 QQ 群留空时不写该字段（编造联系方式的信任损害更大）。
- * 页面上的可见文案与这里同源：微信客服 + QQ 交流群，添加时备注来意。
+ * 从 siteConfig.contact 派生。showWechat 关闭或微信号留空时不写 telephone。
+ * 描述与页面可见文案同源：contactPageDescription()。
  */
 const contactPoint: Record<string, unknown> = {
   '@type': 'ContactPoint',
   contactType: 'customer support',
-  ...(siteConfig.contact.wechatId ? { telephone: siteConfig.contact.wechatId } : {}),
+  ...(siteConfig.contact.showWechat && siteConfig.contact.wechatId
+    ? { telephone: siteConfig.contact.wechatId }
+    : {}),
   ...(siteConfig.contact.qqGroup ? { contactOption: siteConfig.contact.qqGroup } : {}),
   ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
   availableLanguage: ['zh-CN'],
@@ -416,8 +418,7 @@ export function jsonLdForRoute(routePath: string): Record<string, unknown> | und
           {
             '@type': 'WebPage',
             name: '联系我们',
-            description:
-              'Claude 无限卡的售后、技术支持、代理与商务合作联系方式：微信客服 ren_mo_mo 与 QQ 交流群，添加时备注来意。',
+            description: contactPageDescription(),
             url: BASE + '/contact',
             inLanguage: 'zh-CN',
             isPartOf: { '@id': BASE + '/#site' },

@@ -17,6 +17,15 @@
   grid-template-columns: 1fr 1fr;
 }
 
+/* 只开一路时居中，避免半宽卡贴在左边留白 */
+.cu-contact__channels:not(.cu-contact__channels--dual) {
+  justify-items: center;
+}
+
+.cu-contact__channels:not(.cu-contact__channels--dual) .cu-contact__channel {
+  width: min(100%, 36rem);
+}
+
 .cu-contact__channel {
   display: flex;
   flex-direction: row;

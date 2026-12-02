@@ -186,16 +186,14 @@ export ANTHROPIC_API_KEY="sk-..."
 
 ## 社区与联系
 
-售后、代理与商务走人工客服；**issue 与 discussion 只处理文档与源码问题，不是客服渠道**。完整说明与可复制微信号见[联系我们](https://claude-unlimited.aiautotools.com/contact)。
+售后、代理与商务走 QQ 交流群；**issue 与 discussion 只处理文档与源码问题，不是客服渠道**。完整说明见[联系我们](https://claude-unlimited.aiautotools.com/contact)。
 
 <p align="center">
-  <img src="docs/wechat-qr-code.png" alt="Claude 无限卡售后微信二维码" width="220">
-  &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="docs/qq-group-qr.png" alt="Claude 无限卡 QQ 交流群二维码" width="220">
 </p>
 
 <p align="center">
-  售后微信 <code>ren_mo_mo</code>（左）· QQ 交流群 <code>1128031797</code>（右）· 添加时请备注来意
+  QQ 交流群 <code>1128031797</code> · 进群请备注来意（售后 / 代理 / 商务）
 </p>
 
 - **觉得有用**：给个 [star](https://github.com/autotoolai/claude-unlimited/stargazers) 让更多人搜到；转发或 fork 也行，但别用来倒卖或改品牌冒充官方。
