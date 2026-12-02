@@ -22,7 +22,19 @@ const current = computed(() => {
   if (s === 'knowledge' || s === 'knowledge_index' || s.startsWith('knowledge_')) return '/knowledge'
   return '/' + s.replace(/_/g, '/')
 })
-const isActive = (link: string) => (link === current.value ? true : link === '/' ? route.path === '/' : route.path.startsWith(link))
+/**
+ * 高亮规则：有 slug 时以 slug 派生路径为准（404 等合成页不会误点亮）；
+ * 嵌套页要求边界匹配（/guide/foo → /guide），避免 /pricing-gone 误命中 /pricing。
+ */
+const isActive = (link: string) => {
+  const path = props.slug ? current.value : route.path
+  if (link === '/') {
+    return props.slug
+      ? props.slug.replace(/^\/+/, '') === 'index' || path === '/'
+      : route.path === '/'
+  }
+  return path === link || path.startsWith(`${link}/`)
+}
 </script>
 
 <template>

@@ -1,0 +1,146 @@
+/* 404：单屏恢复构图（大号状态码 + 主 CTA + 精选入口）。
+   外壳走 PageShell；这里故意不用 .cu-page h2 / section-y-lg，避免营销分节间距掏空首屏。
+   选择器一律挂 .cu-page，压过 01_shell.css 里 `.cu-page p` / `.cu-page h1` 的排版规则。 */
+
+.cu-page .cu-404 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* 顶栏下紧凑起势，底部留一点呼吸即可，不要再叠 section-y */
+  padding: 0.75rem 0 0.5rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.cu-page .cu-404__code {
+  margin: 0;
+  max-width: none;
+  font-family: var(--cu-serif);
+  font-size: clamp(4.75rem, 16vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--cu-ink);
+  text-align: center;
+  /* 淡墨水印：当视觉锚点，不跟标题抢视线 */
+  opacity: 0.14;
+  user-select: none;
+  pointer-events: none;
+}
+
+.cu-page .cu-404__title {
+  margin: -0.65rem 0 0;
+  font-family: var(--cu-serif);
+  font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--cu-ink);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.cu-page .cu-404__lead {
+  margin: 0.85rem 0 0;
+  max-width: 28rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--cu-ink-2);
+  text-wrap: pretty;
+  /* 压掉 .cu-page p 的 left / 限宽继承，保持本构图居中 */
+  text-align: center !important;
+}
+
+.cu-page .cu-404__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.cu-page .cu-404__hint {
+  margin: 1rem 0 0;
+  max-width: 30rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--cu-ink-2);
+  text-align: center !important;
+}
+
+.cu-page .cu-404__hint--muted,
+.cu-page .cu-404__hint--muted .cu-404__path {
+  color: var(--cu-muted);
+}
+
+.cu-page .cu-404__path {
+  color: var(--cu-muted);
+  font-size: 0.92em;
+  word-break: break-all;
+}
+
+.cu-page .cu-404__nav {
+  width: 100%;
+  margin-top: 2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--cu-line);
+}
+
+.cu-page .cu-404__nav-label {
+  margin: 0 0 0.75rem;
+  max-width: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--cu-muted);
+  text-align: center !important;
+}
+
+.cu-page .cu-404__entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.cu-page .cu-404__entries a {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--cu-r-md);
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    background 0.15s var(--cu-ease),
+    border-color 0.15s var(--cu-ease);
+}
+
+.cu-page .cu-404__entries a:hover,
+.cu-page .cu-404__entries a:focus-visible {
+  background: var(--cu-bg-soft);
+  border-color: var(--cu-line);
+}
+
+.cu-page .cu-404__entries__name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--cu-ink);
+}
+
+.cu-page .cu-404__entries__blurb {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--cu-muted);
+}
+
+@media (min-width: 560px) {
+  .cu-page .cu-404__entries {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 0.5rem;
+  }
+}

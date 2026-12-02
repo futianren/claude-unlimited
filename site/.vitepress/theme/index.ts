@@ -20,6 +20,7 @@ import './styles/17_console.css'
 import './styles/18_contact.css'
 import './styles/19_legal.css'
 import './styles/20_agency.css'
+import './styles/21_notfound.css'
 import type { Theme } from 'vitepress'
 import './shell_extra.css'
 
@@ -96,6 +97,8 @@ const theme: Theme = {
   // （index / pricing / faq），docs/*.md 只是 frontmatter 路由壳。
   extends: DefaultTheme,
   Layout,
+  // 未知路由的客户端组件；Layout 里还用 page.isNotFound 再兜一层（VitePress 1.6 推荐写法）。
+  NotFound: NotFoundPage,
   enhanceApp({ app }) {
     for (const [name, comp] of Object.entries(themePages)) app.component(name, comp)
     app.component('HomeHero', HomeHero)

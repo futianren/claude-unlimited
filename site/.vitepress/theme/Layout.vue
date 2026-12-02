@@ -7,17 +7,19 @@
 // 2. 深色类：深色模式的唯一事实来源是 <html class="dark">（由 composables/use_shell.ts 的切换按钮写入）。
 //    首帧没有 JS 时靠 00_base.css 的 @media (prefers-color-scheme: dark) 兜底，避免白闪；
 // 3. JSON-LD：页面里的 JsonLd 组件把 JSON 写进注册表，挂载后统一插入 head（见 jsonld_registry.ts）。
-import { onMounted, watch } from 'vue'
-import { inBrowser, useRoute } from 'vitepress'
+import { computed, onMounted, watch } from 'vue'
+import { inBrowser, useRoute, useData } from 'vitepress'
 // 直接从内部路径拿默认主题的 VPContent（它没有具名/默认导出，只在默认 Layout.vue 里被 import）
 import VPContent from 'vitepress/dist/client/theme-default/components/VPContent.vue'
 import KnowledgeDoc from './components/KnowledgeDoc.vue'
-import { useData } from 'vitepress'
+import NotFoundPage from './components/NotFoundPage.vue'
 import { installClickTracking } from './analytics'
 
 const route = useRoute()
-const { frontmatter } = useData()
+const { frontmatter, page } = useData()
 const isKnowledge = () => frontmatter.value.knowledge === true
+/** 未知路由（Cloudflare 用 404.html 兜底）必须走自定义页，不能落到 VitePress 默认 NotFound */
+const isNotFound = computed(() => page.value.isNotFound === true)
 
 /**
  * SSR 首帧之后补一次深色类：VitePress 只在 <html> 上写 appearance 属性，
@@ -97,13 +99,15 @@ watch(
 
 <template>
   <!--
-    两分支不能互换：
+    三分支不能互换：
+    - 404：未知 URL 时 page.isNotFound；必须直接渲染 NotFoundPage（含 PageShell 导航），
+      否则会落到 VitePress 默认 NotFound（只有 themeConfig.notFound 那几行字）。
     - 普通页：<VPContent /> 渲染页面组件（frontmatter.layout），JsonLd 组件的 <slot/> 在里面渲染 markdown 正文；
     - 知识库文章：VPContent 会先渲染 KnowledgeDoc（页面组件）形成环，所以这里直接渲染 KnowledgeDoc，
       KnowledgeDoc 内部用 VitePress 官方的 <Content />（md_content 插槽）渲染 markdown 正文。
-    两条分支都只经过一次 VPContent 的 slot 渲染。
   -->
-  <KnowledgeDoc v-if="isKnowledge()" />
+  <NotFoundPage v-if="isNotFound" />
+  <KnowledgeDoc v-else-if="isKnowledge()" />
   <VPContent v-else />
 
   <!--
